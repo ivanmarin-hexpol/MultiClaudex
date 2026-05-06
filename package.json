@@ -1,0 +1,50 @@
+{
+  "name": "multiclaude-ia",
+  "version": "0.1.0",
+  "description": "Terminal manager para centralizar proyectos y sesiones Claude/Codex/OpenCode.",
+  "main": "desktop/main.js",
+  "bin": {
+    "multiclaude": "src/index.js"
+  },
+  "scripts": {
+    "start": "electron . --no-sandbox --disable-gpu --disable-gpu-sandbox --in-process-gpu --disable-gpu-compositing",
+    "cli": "node src/index.js",
+    "doctor": "node src/doctor.js",
+    "build:win": "electron-builder --win portable",
+    "pack:win": "electron-builder --win dir"
+  },
+  "keywords": [
+    "claude",
+    "codex",
+    "terminal",
+    "tui",
+    "agents"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "blessed": "^0.1.81"
+  },
+  "optionalDependencies": {
+    "node-pty": "^1.0.0"
+  },
+  "devDependencies": {
+    "electron": "^30.5.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "local.multiclaude.ia",
+    "productName": "MultiClaude IA",
+    "files": [
+      "desktop/**/*",
+      "src/**/*",
+      "config/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MULTICLAUDE</title>
+  <link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="dot red"></span><span id="title">MULTICLAUDE</span></div>
+      <div class="caption">terminal manager</div>
+    </header>
+
+    <main id="projectView" class="view active">
+      <div class="actionbar">
+        <button id="newProjectTop" class="ghost-btn">+ NUEVA</button>
+      </div>
+
+      <section class="project-panel">
+        <div class="panel-head">
+          <h1>SELECCIONAR PROYECTO</h1>
+          <p id="projectBase">Anade tus rutas y abre agentes desde una sola app</p>
+        </div>
+        <div id="projectGrid" class="project-grid"></div>
+      </section>
+    </main>
+
+    <main id="workspaceView" class="view">
+      <div class="agent-toolbar">
+        <button class="agent-btn terminal" data-agent="terminal">TERMINAL</button>
+        <button class="agent-btn claude" data-agent="claude">+ CLAUDE CODE</button>
+        <button class="agent-btn codex" data-agent="codex">+ CODEX</button>
+        <button class="agent-btn open" data-agent="opencode">+ OPENCODE</button>
+        <button id="backToProjects" class="agent-btn recent">+ RUTA</button>
+      </div>
+
+      <div id="sessionTabs" class="session-tabs"></div>
+
+      <section class="workspace-body">
+        <aside class="status-board">
+          <div class="status-title">PROYECTO ACTIVO</div>
+          <div class="project-name-row">
+            <div id="activeProjectName" class="status-name"></div>
+            <button id="openProjectPath" class="open-path-btn" title="Abrir ruta del proyecto">ABRIR RUTA</button>
+          </div>
+          <div id="activeProjectPath" class="status-path"></div>
+          <div id="activeGitBranch" class="git-branch"></div>
+          <button id="runProjectExe" class="run-exe-btn">EJECUTAR APP</button>
+          <div class="build-actions">
+            <button id="runDebugExe" class="build-btn">DEBUG</button>
+            <button id="runReleaseExe" class="build-btn">RELEASE</button>
+          </div>
+          <div class="run-output-head">
+            <span>COMPILACION</span>
+            <button id="copyRunOutput" class="copy-output-btn">COPIAR</button>
+          </div>
+          <pre id="runProjectStatus" class="run-status"></pre>
+          <div class="status-title spaced">AGENTES</div>
+          <div id="agentList" class="agent-list"></div>
+        </aside>
+        <div id="terminalHost" class="terminal-host">
+          <div class="empty-terminal">
+            <div>Elige un agente para este proyecto.</div>
+            <span>Puedes abrir otra ruta con + RUTA sin detener esta.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="pathDialog" class="path-dialog">
+    <form method="dialog">
+      <h2>NUEVA RUTA</h2>
+      <p>Pega una carpeta de proyecto o usa examinar.</p>
+      <input id="pathInput" type="text" placeholder="C:\Codigo\MiProyecto" />
+      <div id="pathError" class="path-error"></div>
+      <div class="dialog-actions">
+        <button id="browseProject" type="button">EXAMINAR</button>
+        <button value="cancel">CANCELAR</button>
+        <button id="saveProject" value="default">ANADIR</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="infoDialog" class="path-dialog">
+    <form method="dialog">
+      <h2 id="infoTitle">INFO</h2>
+      <pre id="infoBody" class="info-body"></pre>
+      <div class="dialog-actions">
+        <button id="copyInfo" type="button">COPIAR</button>
+        <button value="default">CERRAR</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="usageDialog" class="usage-dialog">
+    <form method="dialog">
+      <div class="usage-head">
+        <h2>Saldo</h2>
+        <button value="default">CERRAR</button>
+      </div>
+      <div id="usageCards" class="usage-cards"></div>
+      <details class="usage-raw">
+        <summary>Salida original</summary>
+        <pre id="usageRaw"></pre>
+      </details>
+    </form>
+  </dialog>
+
+  <script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>
+  <script src="../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+  <script src="./renderer.js"></script>
+</body>
+</html>

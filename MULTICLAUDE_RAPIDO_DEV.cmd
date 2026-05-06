@@ -1,0 +1,6 @@
+@echo off
+cd /d "%~dp0"
+set ELECTRON_DISABLE_GPU=1
+set ELECTRON_NO_SANDBOX=1
+set ELECTRON_ENABLE_LOGGING=0
+npm start
